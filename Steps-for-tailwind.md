@@ -76,7 +76,8 @@ From root of project
 `npm install laravel-mix-tailwind -D`
 
 5. Require Jeffrey's package in webpack.mix.js
-`let mix = require('laravel-mix');
+`
+let mix = require('laravel-mix');
 
 
 require('laravel-mix-tailwind');
