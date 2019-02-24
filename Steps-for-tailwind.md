@@ -7,7 +7,8 @@ From root of project
 `npx tailwind init`
 
 3. Copy and paste required structure at BOTTOM of resources/sass/app.scss 
-`/**
+`
+/**
  * This injects Tailwind's base styles, which is a combination of
  * Normalize.css and some additional base styles.
  *
