@@ -72,21 +72,18 @@ If you use Factories for your seeds, how do you set up relationships between two
 
 Here’s how database/factories/CompanyFactory.php may look like:
 
-`
-$factory->define(App\Contact::class, function (Faker\Generator $faker) {
-    return [
-        'company_id' => factory('App\Company')->create()->id,
-        'first_name' => $faker->firstName(),
-        'last_name' => $faker->lastName,
-        'phone1' => $faker->phoneNumber,
-        'phone2' => $faker->phoneNumber,
-        'email' => $faker->email,
-        'skype' => $faker->word,
-        'address' => $faker->address,
-    ];
-});
-`
-
+    $factory->define(App\Contact::class, function (Faker\Generator $faker) {
+        return [
+            'company_id' => factory('App\Company')->create()->id,
+            'first_name' => $faker->firstName(),
+            'last_name' => $faker->lastName,
+            'phone1' => $faker->phoneNumber,
+            'phone2' => $faker->phoneNumber,
+            'email' => $faker->email,
+            'skype' => $faker->word,
+            'address' => $faker->address,
+        ];
+    });
 
 See how company_id field is filled in? With another factory.
 
@@ -99,28 +96,27 @@ DatabaseSeeder for Local and Production
 Sometimes you need to seed some data only in your local environment, but not in production. Or, use different seeder files for different environments.
 
 Not sure if it’s the most elegant way, but here’s how in the past I’ve achieved different seeding for local and production environments.
-`
-class DatabaseSeeder extends Seeder
-{
-    /**
-     * Seed the application's database.
-     *
-     * @return void
-     */
-    public function run()
+
+    class DatabaseSeeder extends Seeder
     {
-        if (app()->environment() == 'production') {
-            $this->call(ThemesTableSeeder::class);
-            $this->call(LanguagesTableSeeder::class);
-        } else {
-            $this->call(UsersTableSeeder::class);
-            $this->call(ModulesTableSeeder::class);
-            $this->call(ThemesTableSeeder::class);
-            $this->call(LanguagesTableSeeder::class);
+        /**
+         * Seed the application's database.
+         *
+         * @return void
+         */
+        public function run()
+        {
+            if (app()->environment() == 'production') {
+                $this->call(ThemesTableSeeder::class);
+                $this->call(LanguagesTableSeeder::class);
+            } else {
+                $this->call(UsersTableSeeder::class);
+                $this->call(ModulesTableSeeder::class);
+                $this->call(ThemesTableSeeder::class);
+                $this->call(LanguagesTableSeeder::class);
+            }
         }
     }
-}
-`
 
 ***
 
