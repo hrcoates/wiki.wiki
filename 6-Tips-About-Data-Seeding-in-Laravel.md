@@ -5,7 +5,8 @@ Laravel migration mechanism has a great function of seeding data. In this articl
 
 ***
 
-# Tip 1. Use `updateOrCreate()` to avoid double-seeding
+# Tip 1. 
+Use `updateOrCreate()` to avoid double-seeding
 Imagine this seeder code, and imagine if for some reason this seeder would be launched more than once:
 
 `
@@ -29,7 +30,8 @@ foreach ($items as $item) {
 Some more details in my other article.
 
 
-Tip 2. Run only one Seeder class
+# Tip 2. 
+Run only one Seeder class
 Some time ago I was quite surprised by how many people don’t know that you can specify a seeder class when running php artisan db:seed.
 
 `php artisan db:seed`
@@ -40,12 +42,14 @@ But you can limit the launch to one exact seeder:
 `php artisan db:seed --class=UsersTableSeeder`
 
 
-Tip 3. Run Seeder Class From Migration
+# Tip 3. 
+Run Seeder Class From Migration
 Quite often you need to create a new DB table and immediately seed it with some data. But in production environment you can’t just run “artisan db:seed”, especially if you have automated deployment setup which involves only “artisan migrate” command.
 
 The trick is to launch a specific seeder from migration file itself.
 
-`public function up()
+`
+public function up()
 {
     Schema::create('themes', function (Blueprint $table) {
         $table->increments('id');
@@ -55,15 +59,19 @@ The trick is to launch a specific seeder from migration file itself.
     Artisan::call('db:seed', [
         '--class' => ThemesTableSeeder::class
     ]);
-}`
+}
+`
 
+***
 
-Tip 4. Seeder Factory with Relationship: Use Parent’s Factory
+# Tip 4. 
+Seeder Factory with Relationship: Use Parent’s Factory
 If you use Factories for your seeds, how do you set up relationships between two models? For example, you need to seed 10 companies and 10 contacts within those companies?
 
 Here’s how database/factories/CompanyFactory.php may look like:
 
-`$factory->define(App\Contact::class, function (Faker\Generator $faker) {
+`
+$factory->define(App\Contact::class, function (Faker\Generator $faker) {
     return [
         'company_id' => factory('App\Company')->create()->id,
         'first_name' => $faker->firstName(),
@@ -74,22 +82,24 @@ Here’s how database/factories/CompanyFactory.php may look like:
         'skype' => $faker->word,
         'address' => $faker->address,
     ];
-});`
+});
+`
 
 
 See how company_id field is filled in? With another factory.
 
 There’s also another, perhaps less popular way – read about it in my another article.
 
+***
 
-
-Tip 5. DatabaseSeeder for Local and Production
+# Tip 5. 
+DatabaseSeeder for Local and Production
 Sometimes you need to seed some data only in your local environment, but not in production. Or, use different seeder files for different environments.
 
 Not sure if it’s the most elegant way, but here’s how in the past I’ve achieved different seeding for local and production environments.
-
+`
 class DatabaseSeeder extends Seeder
-`{
+{
     /**
      * Seed the application's database.
      *
@@ -107,10 +117,13 @@ class DatabaseSeeder extends Seeder
             $this->call(LanguagesTableSeeder::class);
         }
     }
-}`
+}
+`
 
+***
 
-Tip 6. Use iSeed to Generate Seeders from Database
+# Tip 6. 
+Use iSeed to Generate Seeders from Database
 Final tip is actually a tool I’ve used myself quite a few time, it’s called iSeed Generator.
 
 Here’s my video about it:
