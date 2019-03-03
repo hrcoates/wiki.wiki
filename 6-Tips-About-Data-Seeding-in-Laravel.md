@@ -5,7 +5,7 @@ Laravel migration mechanism has a great function of seeding data. In this articl
 
 ***
 
-# Tip 1. Use updateOrCreate() to avoid double-seeding
+# Tip 1. Use `updateOrCreate()` to avoid double-seeding
 Imagine this seeder code, and imagine if for some reason this seeder would be launched more than once:
 
 `
