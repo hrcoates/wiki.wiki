@@ -24,9 +24,9 @@ public function run()
 
 Second attempt to run seeder would probably fail because of conflicting IDs. In other scenario, if you don’t specify IDs, then you may end up with too much data in the table, with repeating entries. To avoid that, do this:
 `
-foreach ($items as $item) {
-    Role::updateOrCreate(['id' => $item['id']], $item);
-}
+    foreach ($items as $item) {
+        Role::updateOrCreate(['id' => $item['id']], $item);
+    }
 `
 
 Some more details in my other article.
