@@ -51,19 +51,18 @@ Quite often you need to create a new DB table and immediately seed it with some 
 
 The trick is to launch a specific seeder from migration file itself.
 
-`
-public function up()
-{
-    Schema::create('themes', function (Blueprint $table) {
-        $table->increments('id');
-        $table->text('name');
-    });
+    public function up()
+    {
+        Schema::create('themes', function (Blueprint $table) {
+            $table->increments('id');
+            $table->text('name');
+        });
 
-    Artisan::call('db:seed', [
-        '--class' => ThemesTableSeeder::class
-    ]);
-}
-`
+        Artisan::call('db:seed', [
+            '--class' => ThemesTableSeeder::class
+        ]);
+    }
+
 
 ***
 
