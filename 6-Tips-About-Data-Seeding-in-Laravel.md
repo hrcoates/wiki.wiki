@@ -3,10 +3,13 @@ https://laraveldaily.com/10-tips-about-data-seeding-in-laravel/?ref=laravelnews
 February 28, 2019
 Laravel migration mechanism has a great function of seeding data. In this article, I will show random tips from my own experience, how to use seeding in real-life cases.
 
-Tip 1. Use updateOrCreate() to avoid double-seeding
+***
+
+# Tip 1. Use updateOrCreate() to avoid double-seeding
 Imagine this seeder code, and imagine if for some reason this seeder would be launched more than once:
 
-`public function run()
+`
+public function run()
 {
     $items = [            
         ['id' => 1, 'title' => 'Administrator'],
