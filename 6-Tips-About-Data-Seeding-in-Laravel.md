@@ -9,7 +9,7 @@ Laravel migration mechanism has a great function of seeding data. In this articl
 Use `updateOrCreate()` to avoid double-seeding
 Imagine this seeder code, and imagine if for some reason this seeder would be launched more than once:
 
-`
+    `
     public function run()
     {
         $items = [            
@@ -21,7 +21,7 @@ Imagine this seeder code, and imagine if for some reason this seeder would be la
             Role::create($item);
         }
     }
-`
+    `
 Second attempt to run seeder would probably fail because of conflicting IDs. In other scenario, if you don’t specify IDs, then you may end up with too much data in the table, with repeating entries. To avoid that, do this:
 
 `
